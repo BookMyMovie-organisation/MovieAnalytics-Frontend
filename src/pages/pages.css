@@ -1,0 +1,290 @@
+
+/* ===================================
+   1. STYLE GÉNÉRAL
+=================================== */
+
+.simple-page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 50px 20px;
+  color: #f1f5f9;
+}
+
+.simple-page h1 {
+  font-size: 34px;
+  margin: 0 0 12px;
+}
+
+.simple-page h2 {
+  font-size: 19px;
+}
+
+.simple-page p {
+  color: #aebdd2;
+  line-height: 1.6;
+}
+
+.simple-page a {
+  color: #20c9b0;
+}
+
+
+/* ===================================
+   2. CARTES
+=================================== */
+
+.simple-card,
+.simple-section {
+  background-color: #1b283b;
+  border: 1px solid #2b3a50;
+  border-radius: 16px;
+  padding: 30px;
+}
+
+
+/* ===================================
+   3. CONNEXION ET INSCRIPTION
+=================================== */
+
+.simple-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.simple-form label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.simple-form input {
+  width: 100%;
+}
+
+
+/* ===================================
+   4. CHAMPS ET BOUTONS
+=================================== */
+
+.simple-form input,
+.simple-filters input,
+.simple-filters select {
+  padding: 12px;
+  background-color: #101624;
+  border: 1px solid #40516a;
+  border-radius: 8px;
+  color: white;
+  font: inherit;
+}
+
+.simple-form input:focus,
+.simple-filters input:focus,
+.simple-filters select:focus {
+  outline: 2px solid #20c9b0;
+}
+
+.simple-button,
+.simple-pagination button {
+  padding: 12px 18px;
+  background-color: #20c9b0;
+  color: #101624;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.simple-button:hover,
+.simple-pagination button:hover {
+  background-color: #56dfcb;
+}
+
+.simple-button:disabled,
+.simple-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.simple-form .simple-button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.simple-error {
+  color: #ff9ca8 !important;
+}
+
+
+/* ===================================
+   5. PAGE CATALOGUE
+=================================== */
+
+.catalogue-page {
+  max-width: 1200px;
+}
+
+.simple-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.simple-filters input {
+  flex: 2;
+  min-width: 180px;
+}
+
+.simple-filters select {
+  flex: 1;
+  min-width: 140px;
+}
+
+
+/* ===================================
+   6. CARTES DES FILMS
+=================================== */
+
+.simple-films {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.simple-film {
+  display: block;
+  background-color: #1b283b;
+  border: 1px solid #2b3a50;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.simple-page .simple-film {
+  color: #f1f5f9;
+}
+
+.simple-film:hover {
+  border-color: #20c9b0;
+}
+
+.simple-film img,
+.simple-no-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.simple-no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #26364d;
+  font-size: 40px;
+}
+
+.simple-film-info {
+  padding: 15px;
+}
+
+.simple-film-info h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.simple-film-info p {
+  margin: 5px 0;
+  font-size: 13px;
+}
+
+
+/* ===================================
+   7. PAGINATION
+=================================== */
+
+.simple-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 35px;
+}
+
+
+/* ===================================
+   8. PAGE CRÉDITS
+=================================== */
+
+.credits-page {
+  max-width: 800px;
+}
+
+.credits-card h1 {
+  margin-bottom: 25px;
+}
+
+.credits-card h2 {
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+.credits-card p {
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.credits-card a {
+  display: inline-block;
+  margin: 10px 0 15px;
+}
+
+.simple-credits {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 28px;
+}
+
+
+/* ===================================
+   9. VERSION MOBILE
+=================================== */
+
+@media (max-width: 800px) {
+  .simple-credits {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .simple-page {
+    padding: 30px 15px;
+  }
+
+  .simple-card,
+  .simple-section {
+    padding: 22px;
+  }
+
+  .simple-page h1 {
+    font-size: 28px;
+  }
+
+  .simple-filters {
+    flex-direction: column;
+  }
+
+  .simple-filters input,
+  .simple-filters select,
+  .simple-filters button {
+    width: 100%;
+  }
+
+  .simple-pagination {
+    gap: 10px;
+  }
+}
