@@ -1,6 +1,5 @@
-
+import type { SubmitEvent } from 'react';
 import { useEffect, useState } from 'react';
-import type { FormEvent } from 'react';
 import { Link } from 'react-router';
 import { apiRequest } from '../services/api';
 
@@ -76,8 +75,8 @@ export default function CataloguePage() {
   }, [motCle, genre, langue, page, relance]);
 
   // Rechercher un film
-  function chercher(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  const chercher = (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
 
     setChargement(true);
     setPage(1);

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { FormEvent } from 'react';
+import type { SubmitEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { apiRequest } from '../services/api';
 
@@ -12,7 +12,7 @@ export default function RegisterPage() {
   const [erreur, setErreur] = useState('');
   const [chargement, setChargement] = useState(false);
 
-  async function sinscrire(event: FormEvent<HTMLFormElement>) {
+  async function sinscrire(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (password !== confirmation) {

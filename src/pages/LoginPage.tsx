@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { FormEvent } from 'react';
+import type { SubmitEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { apiRequest, TOKEN_KEY } from '../services/api';
 
@@ -10,7 +10,7 @@ export default function LoginPage() {
     const [erreur, setErreur] = useState('');
     const [chargement, setChargement] = useState(false);
 
-    async function seConnecter(event: FormEvent<HTMLFormElement>) {
+    async function seConnecter(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
         setErreur('');
         setChargement(true);
