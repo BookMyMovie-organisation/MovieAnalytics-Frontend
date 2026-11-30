@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import type { SubmitEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
@@ -5,6 +6,7 @@ import { apiRequest } from '../services/api';
 
 export default function RegisterPage() {
   const navigate = useNavigate();
+
   const [nom, setNom] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -26,11 +28,18 @@ export default function RegisterPage() {
     try {
       await apiRequest('/users', {
         method: 'POST',
-        body: JSON.stringify({ displayName: nom, email, password }),
+        body: JSON.stringify({
+          displayName: nom.trim(),
+          email: email.trim(),
+          password: password,
+        }),
       });
+
       navigate('/login');
     } catch {
-      setErreur('Inscription impossible. Vérifie tes informations et le serveur.');
+      setErreur(
+        'Inscription impossible. Vérifie tes informations et le serveur.'
+      );
     } finally {
       setChargement(false);
     }
@@ -44,10 +53,20 @@ export default function RegisterPage() {
 
         <form className="simple-form" onSubmit={sinscrire}>
           <label>Nom</label>
-          <input value={nom} onChange={(e) => setNom(e.target.value)} minLength={2} required />
+          <input
+            value={nom}
+            onChange={(e) => setNom(e.target.value)}
+            minLength={2}
+            required
+          />
 
           <label>Adresse courriel</label>
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
           <label>Mot de passe</label>
           <input
@@ -67,14 +86,24 @@ export default function RegisterPage() {
             required
           />
 
-          {erreur && <p className="simple-error">{erreur}</p>}
+          {erreur && (
+            <p className="simple-error" role="alert">
+              {erreur}
+            </p>
+          )}
 
-          <button className="simple-button" disabled={chargement}>
+          <button
+            type="submit"
+            className="simple-button"
+            disabled={chargement}
+          >
             {chargement ? 'Inscription...' : "S'inscrire"}
           </button>
         </form>
 
-        <p>Déjà un compte ? <Link to="/login">Se connecter</Link></p>
+        <p>
+          Déjà un compte ? <Link to="/login">Se connecter</Link>
+        </p>
       </div>
     </main>
   );
