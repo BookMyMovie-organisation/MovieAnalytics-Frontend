@@ -75,16 +75,25 @@ a {
 }
 
 .register-link,
-.btn-primary {
+.btn-primary,
+.logout-button {
   background: #20c9b0;
   color: #101624;
   font-weight: 700;
+  border: none;
   border-radius: 10px;
   padding: 12px 20px;
 }
 
+.logout-button {
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
 .register-link:hover,
-.btn-primary:hover {
+.btn-primary:hover,
+.logout-button:hover {
   background: #56dfcb;
 }
 
@@ -100,7 +109,7 @@ main {
   padding-top: 32px;
 }
 
-/* Hero */
+/* Section d'accueil */
 
 .hero {
   padding: 65px 55px;
@@ -157,7 +166,7 @@ main {
   background: #263850;
 }
 
-/* Dashboard sections */
+/* Sections du tableau de bord */
 
 .dashboard-section {
   margin-top: 50px;
@@ -190,7 +199,7 @@ main {
   font-size: 12px;
 }
 
-/* KPI */
+/* Indicateurs KPI */
 
 .kpi-grid {
   display: grid;
@@ -234,7 +243,7 @@ main {
   margin-bottom: 20px;
 }
 
-/* Charts */
+/* Graphiques */
 
 .charts-grid {
   display: grid;
@@ -276,7 +285,7 @@ main {
   background: #152033;
 }
 
-/* Responsive */
+/* Adaptation aux écrans */
 
 @media (max-width: 900px) {
   .navbar {
