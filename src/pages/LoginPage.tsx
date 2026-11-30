@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import type { SubmitEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { apiRequest, TOKEN_KEY } from '../services/api';
+import { apiRequest, enregistrerToken} from '../services/api';
+
 
 export default function LoginPage() {
     const navigate = useNavigate();
@@ -9,6 +10,8 @@ export default function LoginPage() {
     const [password, setPassword] = useState('');
     const [erreur, setErreur] = useState('');
     const [chargement, setChargement] = useState(false);
+
+    
 
     async function seConnecter(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -22,7 +25,7 @@ export default function LoginPage() {
             });
 
             if (!resultat.accessToken) throw new Error('Jeton manquant');
-            sessionStorage.setItem(TOKEN_KEY, resultat.accessToken);
+            enregistrerToken(resultat.accessToken);
             navigate('/');
         } catch {
             setErreur('Connexion impossible. Vérifie tes informations et le serveur.');
