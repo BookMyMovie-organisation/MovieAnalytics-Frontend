@@ -1,23 +1,6 @@
 
 import { Link } from 'react-router';
-
-const kpis = [
-  {
-    title: 'Films analysés',
-    icon: '🎥',
-    description: 'Nombre total de films',
-  },
-  {
-    title: 'Note moyenne',
-    icon: '⭐',
-    description: 'Moyenne des évaluations',
-  },
-  {
-    title: 'Genre dominant',
-    icon: '🏆',
-    description: 'Genre le plus représenté',
-  },
-];
+import KpiSection from '../components/KpiSection';
 
 const analyses = [
   {
@@ -57,9 +40,9 @@ export default function DashboardPage() {
         </h1>
 
         <p>
-            Découvrez le cinéma autrement ! Explorez des milliers de films,
-            comparez les notes et les genres, et plongez dans les tendances
-            qui passionnent les cinéphiles.
+          Découvrez le cinéma autrement ! Explorez des milliers de films,
+          comparez les notes et les genres, et plongez dans les tendances
+          qui passionnent les cinéphiles.
         </p>
 
         <div className="hero-actions">
@@ -86,21 +69,7 @@ export default function DashboardPage() {
           </span>
         </div>
 
-        <div className="kpi-grid">
-          {kpis.map((kpi) => (
-            <article className="kpi-card" key={kpi.title}>
-              <span className="kpi-icon">
-                {kpi.icon}
-              </span>
-
-              <h3>{kpi.title}</h3>
-
-              <div className="kpi-value">—</div>
-
-              <p>{kpi.description}</p>
-            </article>
-          ))}
-        </div>
+        <KpiSection />
       </section>
 
       {/* Graphiques et statistiques */}
