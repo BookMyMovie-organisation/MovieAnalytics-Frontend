@@ -1,36 +1,30 @@
 
-type Film = {
-    note: number;
-  };
+import {
+    calculerNoteMoyenne,
+  } from '../data/filmsExemples';
   
-  // Données de démonstration
-  // À remplacer par les données de l'API plus tard
-  const filmsExemples: Film[] = [
-    { note: 7.5 },
-    { note: 8.4 },
-    { note: 6.9 },
-    { note: 8.1 },
-    { note: 7.6 },
-  ];
+  import type { FilmExemple } from '../data/filmsExemples';
   
-  export default function KpiSection() {
-    const nombreFilms = filmsExemples.length;
+  export default function KpiSection({
+    films,
+  }: {
+    films: FilmExemple[];
+  }) {
+    const nombreFilms = films.length;
   
-    let sommeNotes = 0;
     let filmsBienNotes = 0;
   
-    for (const film of filmsExemples) {
-      sommeNotes = sommeNotes + film.note;
-  
+    for (const film of films) {
       if (film.note >= 8) {
         filmsBienNotes = filmsBienNotes + 1;
       }
     }
   
-    let noteMoyenne = 0;
+    let noteAffichee = '—';
   
     if (nombreFilms > 0) {
-      noteMoyenne = sommeNotes / nombreFilms;
+      const moyenne = calculerNoteMoyenne(films);
+      noteAffichee = moyenne.toFixed(1) + ' / 10';
     }
   
     return (
@@ -43,27 +37,33 @@ type Film = {
           <div className="kpi-card">
             <span className="kpi-icon">🎬</span>
             <h3>Films analysés</h3>
+  
             <div className="kpi-value">
               {nombreFilms}
             </div>
-            <p>Nombre total de films dans les données</p>
+  
+            <p>Nombre de films correspondant aux filtres</p>
           </div>
   
           <div className="kpi-card">
             <span className="kpi-icon">⭐</span>
             <h3>Note moyenne</h3>
+  
             <div className="kpi-value">
-              {noteMoyenne.toFixed(1)} / 10
+              {noteAffichee}
             </div>
-            <p>Moyenne des notes des films</p>
+  
+            <p>Moyenne des évaluations des films filtrés</p>
           </div>
   
           <div className="kpi-card">
             <span className="kpi-icon">🏆</span>
             <h3>Films bien notés</h3>
+  
             <div className="kpi-value">
               {filmsBienNotes}
             </div>
+  
             <p>Films ayant une note de 8/10 ou plus</p>
           </div>
         </div>

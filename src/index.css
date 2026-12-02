@@ -321,4 +321,68 @@ main {
     align-items: flex-start;
     flex-direction: column;
   }
+
+
+/* Filtres du tableau de bord */
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: #1b283b;
+  border: 1px solid #2b3a50;
+  border-radius: 12px;
+}
+
+.filtres label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #aebdd2;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.filtres select {
+  min-width: 170px;
+  padding: 11px 12px;
+  border: 1px solid #40516a;
+  border-radius: 8px;
+  background: #101624;
+  color: #f1f5f9;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.bouton-reinitialiser {
+  padding: 11px 16px;
+  background: #20c9b0;
+  color: #101624;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.bouton-reinitialiser:hover {
+  background: #56dfcb;
+}
+
+.resultat-filtres {
+  color: #aebdd2;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.message-vide {
+  background: #1b283b;
+  color: #aebdd2;
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+}
+
 }

@@ -12,6 +12,13 @@ import {
   import type { ChartOptions } from 'chart.js';
   import { Bar, Scatter } from 'react-chartjs-2';
   
+  import {
+    langues,
+    calculerNoteMoyenne,
+  } from '../data/filmsExemples';
+  
+  import type { FilmExemple } from '../data/filmsExemples';
+  
   ChartJS.register(
     CategoryScale,
     LinearScale,
@@ -21,20 +28,24 @@ import {
     Legend
   );
   
-  // Q2 : Notes moyennes selon la langue
-  export function GraphiqueQ2() {
+  // Q2 : Notes moyennes par langue
+  export function GraphiqueQ2({ films }: { films: FilmExemple[] }) {
+    const languesPresentes = langues.filter((langue) =>
+      films.some((film) => film.langue === langue)
+    );
+  
     const donnees = {
-      labels: [
-        'Anglais',
-        'Français',
-        'Espagnol',
-        'Japonais',
-        'Coréen',
-      ],
+      labels: languesPresentes,
       datasets: [
         {
           label: 'Note moyenne / 10',
-          data: [7.4, 7.1, 7.3, 8.2, 7.9],
+          data: languesPresentes.map((langue) => {
+            const filmsDeLaLangue = films.filter(
+              (film) => film.langue === langue
+            );
+  
+            return calculerNoteMoyenne(filmsDeLaLangue);
+          }),
           backgroundColor: '#20c9b0',
           borderRadius: 5,
         },
@@ -46,23 +57,17 @@ import {
       maintainAspectRatio: false,
       plugins: {
         legend: {
-          labels: {
-            color: '#f1f5f9',
-          },
+          labels: { color: '#f1f5f9' },
         },
       },
       scales: {
         x: {
-          ticks: {
-            color: '#aebdd2',
-          },
+          ticks: { color: '#aebdd2' },
         },
         y: {
           beginAtZero: true,
           max: 10,
-          ticks: {
-            color: '#aebdd2',
-          },
+          ticks: { color: '#aebdd2' },
         },
       },
     };
@@ -74,29 +79,15 @@ import {
     );
   }
   
-  // Q4 : Popularité et note des films
+  // Q4 : Popularité et note
   type PointFilm = {
     x: number;
     y: number;
   };
   
-  const filmsExemples: PointFilm[] = [
-    { x: 12, y: 6.5 },
-    { x: 25, y: 7.2 },
-    { x: 38, y: 6.8 },
-    { x: 45, y: 8.1 },
-    { x: 53, y: 7.4 },
-    { x: 67, y: 8.3 },
-    { x: 76, y: 7.8 },
-    { x: 89, y: 8.7 },
-  ];
-  
-  // Calcul du coefficient de corrélation de Pearson
-  function calculerCorrelation(points: PointFilm[]) {
-    const nombre = points.length;
-  
-    if (nombre < 2) {
-      return 0;
+  function calculerCorrelation(points: PointFilm[]): number | null {
+    if (points.length < 2) {
+      return null;
     }
   
     let sommeX = 0;
@@ -107,8 +98,8 @@ import {
       sommeY = sommeY + point.y;
     }
   
-    const moyenneX = sommeX / nombre;
-    const moyenneY = sommeY / nombre;
+    const moyenneX = sommeX / points.length;
+    const moyenneY = sommeY / points.length;
   
     let sommeProduits = 0;
     let sommeCarresX = 0;
@@ -133,20 +124,31 @@ import {
     );
   
     if (denominateur === 0) {
-      return 0;
+      return null;
     }
   
     return sommeProduits / denominateur;
   }
   
-  export function GraphiqueQ4() {
-    const coefficient = calculerCorrelation(filmsExemples);
+  export function GraphiqueQ4({ films }: { films: FilmExemple[] }) {
+    const points = films.map((film) => ({
+      x: film.popularite,
+      y: film.note,
+    }));
+  
+    const coefficient = calculerCorrelation(points);
+  
+    let texteCorrelation = 'Non calculable';
+  
+    if (coefficient !== null) {
+      texteCorrelation = coefficient.toFixed(2);
+    }
   
     const donnees = {
       datasets: [
         {
           label: 'Films',
-          data: filmsExemples,
+          data: points,
           backgroundColor: '#20c9b0',
           pointRadius: 6,
         },
@@ -158,9 +160,7 @@ import {
       maintainAspectRatio: false,
       plugins: {
         legend: {
-          labels: {
-            color: '#f1f5f9',
-          },
+          labels: { color: '#f1f5f9' },
         },
       },
       scales: {
@@ -170,9 +170,7 @@ import {
             text: 'Popularité',
             color: '#aebdd2',
           },
-          ticks: {
-            color: '#aebdd2',
-          },
+          ticks: { color: '#aebdd2' },
         },
         y: {
           beginAtZero: true,
@@ -182,9 +180,7 @@ import {
             text: 'Note / 10',
             color: '#aebdd2',
           },
-          ticks: {
-            color: '#aebdd2',
-          },
+          ticks: { color: '#aebdd2' },
         },
       },
     };
@@ -197,7 +193,7 @@ import {
   
         <p>
           Coefficient de corrélation :{' '}
-          <strong>r = {coefficient.toFixed(2)}</strong>
+          <strong>{texteCorrelation}</strong>
         </p>
       </>
     );
