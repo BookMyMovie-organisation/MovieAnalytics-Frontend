@@ -12,6 +12,7 @@ const FILMS_PAR_PAGE = 8;
 
 type Film = {
   tmdbId?: number | null;
+  demoId?: number;
   title: string;
   genre?: string | null;
   originalLanguage?: string | null;
@@ -56,6 +57,7 @@ function afficherLangue(code: string | null | undefined) {
 const filmsDemo: Film[] = filmsExemples.map((film, index) => {
   return {
     tmdbId: null,
+    demoId: index + 1,
     title: 'Film de démonstration ' + (index + 1),
     genre: film.genre,
     originalLanguage: codeLangue(film.langue),
@@ -74,6 +76,7 @@ export default function CataloguePage() {
   const [page, setPage] = useState(1);
   const [filmsApi, setFilmsApi] = useState<Film[]>([]);
   const [totalPagesApi, setTotalPagesApi] = useState(1);
+
   const [dateMiseAJour, setDateMiseAJour] = useState<
     string | null
   >(null);
@@ -82,7 +85,7 @@ export default function CataloguePage() {
   const [erreur, setErreur] = useState('');
   const [relance, setRelance] = useState(0);
 
-  // Chargement depuis l'API en mode réel
+  // Charger les films depuis le backend en mode réel
   useEffect(() => {
     if (MODE_DEMO) {
       return;
@@ -91,6 +94,7 @@ export default function CataloguePage() {
     let actif = true;
 
     const params = new URLSearchParams();
+
     params.set('page', String(page));
     params.set('limit', String(FILMS_PAR_PAGE));
 
@@ -128,7 +132,7 @@ export default function CataloguePage() {
     };
   }, [page, motCle, genre, langue, relance]);
 
-  // Recherche
+  // Rechercher un film
   function chercher(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -141,7 +145,7 @@ export default function CataloguePage() {
     }
   }
 
-  // Pagination
+  // Changer de page
   function changerPage(nouvellePage: number) {
     if (nouvellePage < 1) {
       return;
@@ -248,7 +252,9 @@ export default function CataloguePage() {
           <option value="Action">Action</option>
           <option value="Comédie">Comédie</option>
           <option value="Drame">Drame</option>
-          <option value="Science-fiction">Science-fiction</option>
+          <option value="Science-fiction">
+            Science-fiction
+          </option>
           <option value="Animation">Animation</option>
         </select>
 
@@ -272,7 +278,10 @@ export default function CataloguePage() {
           <option value="ko">Coréen</option>
         </select>
 
-        <button type="submit" className="simple-button">
+        <button
+          type="submit"
+          className="simple-button"
+        >
           Rechercher
         </button>
       </form>
@@ -292,105 +301,132 @@ export default function CataloguePage() {
       </div>
 
       {/* Messages */}
-      {chargement && <p>Chargement des films...</p>}
+      {chargement && (
+        <p>Chargement des films...</p>
+      )}
 
       {erreur !== '' && !chargement && (
-        <p className="simple-error">{erreur}</p>
+        <p className="simple-error">
+          {erreur}
+        </p>
       )}
 
-      {!chargement && erreur === '' && filmsAffiches.length === 0 && (
-        <p>Aucun film trouvé.</p>
-      )}
+      {!chargement &&
+        erreur === '' &&
+        filmsAffiches.length === 0 && (
+          <p>Aucun film trouvé.</p>
+        )}
 
       {/* Tableau paginé */}
-      {!chargement && erreur === '' && filmsAffiches.length > 0 && (
-        <div className="catalogue-table-container">
-          <table className="catalogue-table">
-            <thead>
-              <tr>
-                <th>Film</th>
-                <th>Genre</th>
-                <th>Langue</th>
-                <th>Sortie</th>
-                <th>Note</th>
-                <th>Votes</th>
-                <th>Détail</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {filmsAffiches.map((film, index) => (
-                <tr key={String(film.tmdbId) + '-' + index}>
-                  <td className="catalogue-titre">
-                    {film.title}
-                  </td>
-
-                  <td>{film.genre ?? '—'}</td>
-
-                  <td>
-                    {afficherLangue(film.originalLanguage)}
-                  </td>
-
-                  <td>
-                    {film.releaseDate
-                      ? film.releaseDate.slice(0, 4)
-                      : '—'}
-                  </td>
-
-                  <td>
-                    {film.voteAverage != null
-                      ? '⭐ ' + film.voteAverage.toFixed(1)
-                      : '—'}
-                  </td>
-
-                  <td>
-                    {film.voteCount != null
-                      ? film.voteCount
-                      : '—'}
-                  </td>
-
-                  <td>
-                    {film.tmdbId != null ? (
-                      <Link to={'/movies/' + film.tmdbId}>
-                        Voir
-                      </Link>
-                    ) : (
-                      <span className="catalogue-indisponible">
-                        Démo
-                      </span>
-                    )}
-                  </td>
+      {!chargement &&
+        erreur === '' &&
+        filmsAffiches.length > 0 && (
+          <div className="catalogue-table-container">
+            <table className="catalogue-table">
+              <thead>
+                <tr>
+                  <th>Film</th>
+                  <th>Genre</th>
+                  <th>Langue</th>
+                  <th>Sortie</th>
+                  <th>Note</th>
+                  <th>Votes</th>
+                  <th>Détail</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+              </thead>
+
+              <tbody>
+                {filmsAffiches.map((film, index) => (
+                  <tr
+                    key={
+                      String(film.demoId) +
+                      '-' +
+                      String(film.tmdbId) +
+                      '-' +
+                      index
+                    }
+                  >
+                    <td className="catalogue-titre">
+                      {film.title}
+                    </td>
+
+                    <td>
+                      {film.genre ?? '—'}
+                    </td>
+
+                    <td>
+                      {afficherLangue(film.originalLanguage)}
+                    </td>
+
+                    <td>
+                      {film.releaseDate
+                        ? film.releaseDate.slice(0, 4)
+                        : '—'}
+                    </td>
+
+                    <td>
+                      {film.voteAverage != null
+                        ? '⭐ ' + film.voteAverage.toFixed(1)
+                        : '—'}
+                    </td>
+
+                    <td>
+                      {film.voteCount != null
+                        ? film.voteCount
+                        : '—'}
+                    </td>
+
+                    {/* Lien vers la page détail */}
+                    <td>
+                      {film.demoId != null && (
+                        <Link
+                          to={'/movies/demo-' + film.demoId}
+                        >
+                          Voir (démo)
+                        </Link>
+                      )}
+
+                      {film.tmdbId != null && (
+                        <Link
+                          to={'/movies/' + film.tmdbId}
+                        >
+                          Voir
+                        </Link>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
 
       {/* Pagination */}
-      {!chargement && erreur === '' && totalPages > 1 && (
-        <div className="simple-pagination">
-          <button
-            type="button"
-            disabled={page === 1}
-            onClick={() => changerPage(page - 1)}
-          >
-            Précédent
-          </button>
+      {!chargement &&
+        erreur === '' &&
+        totalPages > 1 && (
+          <div className="simple-pagination">
+            <button
+              type="button"
+              disabled={page === 1}
+              onClick={() => changerPage(page - 1)}
+            >
+              Précédent
+            </button>
 
-          <span>
-            Page {page} sur {totalPages}
-          </span>
+            <span>
+              Page {page} sur {totalPages}
+            </span>
 
-          <button
-            type="button"
-            disabled={page === totalPages}
-            onClick={() => changerPage(page + 1)}
-          >
-            Suivant
-          </button>
-        </div>
-      )}
+            <button
+              type="button"
+              disabled={page === totalPages}
+              onClick={() => changerPage(page + 1)}
+            >
+              Suivant
+            </button>
+          </div>
+        )}
     </main>
   );
 }
